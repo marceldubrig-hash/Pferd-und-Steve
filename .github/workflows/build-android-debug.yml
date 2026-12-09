@@ -110,8 +110,8 @@ jobs:
         if: github.ref == 'refs/heads/feature/der-freie-platz'
         shell: bash
         run: |
-          sed -i 's|^package/unique_name=.*|package/unique_name="com.pferdundsteve.hofausbautest"|' export_presets.cfg
-          sed -i 's|^package/name=.*|package/name="Pferd und Steve Hofausbau Test"|' export_presets.cfg
+          sed -i 's|^package/unique_name=.*|package/unique_name="com.pferdundsteve.hofspieltest"|' export_presets.cfg
+          sed -i 's|^package/name=.*|package/name="Pferd und Steve Hofspiel Test"|' export_presets.cfg
 
       - name: Import project
         shell: bash
@@ -120,7 +120,15 @@ jobs:
 
       - name: Test German story flow
         if: github.ref == 'refs/heads/feature/der-freie-platz'
-        run: ./Godot_v4.3-stable_linux.x86_64 --headless --path . --script res://tests/story_flow.gd
+        shell: bash
+        run: |
+          set -o pipefail
+          for suite in story_flow care_logic care_motion event_staging farm_complete; do
+            timeout 40s ./Godot_v4.3-stable_linux.x86_64 --headless --path . --script "res://tests/${suite}.gd" 2>&1 | tee "test-${suite}.log"
+            if grep -Eq '^SCRIPT ERROR|Parse Error|Failed to load script' "test-${suite}.log"; then
+              exit 1
+            fi
+          done
 
       - name: Export debug APK
         shell: bash
