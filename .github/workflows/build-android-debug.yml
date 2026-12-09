@@ -110,8 +110,8 @@ jobs:
         if: github.ref == 'refs/heads/feature/der-freie-platz'
         shell: bash
         run: |
-          sed -i 's|^package/unique_name=.*|package/unique_name="com.pferdundsteve.storytest"|' export_presets.cfg
-          sed -i 's|^package/name=.*|package/name="Pferd und Steve Storytest"|' export_presets.cfg
+          sed -i 's|^package/unique_name=.*|package/unique_name="com.pferdundsteve.hofausbautest"|' export_presets.cfg
+          sed -i 's|^package/name=.*|package/name="Pferd und Steve Hofausbau Test"|' export_presets.cfg
 
       - name: Import project
         shell: bash

@@ -64,7 +64,7 @@ Marcel spricht nur **Pferd**. Steve ist noch unbesetzt; Hofnotizen sind stumm. P
 - `m08_wieder_hof_02` **Pferd**: Musst du was machen?
 - `m08_wieder_hof_03` **Steve**: Nee.
 - `m08_wieder_hof_04` **Pferd**: Gut.
-- `m08_wieder_hof_05` **Hofnotiz (stumm)**: Hauptgeschichte abgeschlossen. Auf dem Hof geht der Alltag weiter.
+- `m08_wieder_hof_05` **Hofnotiz (stumm)**: Die Geschichte um den freien Platz ist abgeschlossen. Auf dem Hof geht der Alltag weiter.
 
 ## Beschriftung (s01_name)
 

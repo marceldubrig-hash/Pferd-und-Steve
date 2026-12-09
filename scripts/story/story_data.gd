@@ -48,7 +48,7 @@ const MAIN := [
 		["pferd","Musst du was machen?"],
 		["steve","Nee."],
 		["pferd","Gut."],
-		["text","Hauptgeschichte abgeschlossen. Auf dem Hof geht der Alltag weiter."]]},
+		["text","Die Geschichte um den freien Platz ist abgeschlossen. Auf dem Hof geht der Alltag weiter."]]},
 ]
 
 const SIDE := [
