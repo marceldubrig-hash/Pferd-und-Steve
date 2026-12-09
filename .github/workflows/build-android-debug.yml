@@ -106,10 +106,21 @@ jobs:
           sed -i "s|^config/version=.*|config/version=\"$BUILD_VERSION\"|" project.godot
           grep '^config/version=' project.godot
 
+      - name: Isolate story test package from existing installs
+        if: github.ref == 'refs/heads/feature/der-freie-platz'
+        shell: bash
+        run: |
+          sed -i 's|^package/unique_name=.*|package/unique_name="com.pferdundsteve.storytest"|' export_presets.cfg
+          sed -i 's|^package/name=.*|package/name="Pferd und Steve Storytest"|' export_presets.cfg
+
       - name: Import project
         shell: bash
         run: |
           ./Godot_v4.3-stable_linux.x86_64 --headless --path . --import
+
+      - name: Test German story flow
+        if: github.ref == 'refs/heads/feature/der-freie-platz'
+        run: ./Godot_v4.3-stable_linux.x86_64 --headless --path . --script res://tests/story_flow.gd
 
       - name: Export debug APK
         shell: bash
@@ -120,6 +131,12 @@ jobs:
         run: |
           mkdir -p build
           ./Godot_v4.3-stable_linux.x86_64 --headless --verbose --path . --export-debug "Android Debug" build/Pferd-und-Steve-debug.apk
+
+      - name: Record story build SHA-256
+        if: github.ref == 'refs/heads/feature/der-freie-platz'
+        shell: bash
+        run: |
+          sha256sum build/Pferd-und-Steve-debug.apk | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
